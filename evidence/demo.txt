@@ -1,0 +1,22 @@
+
+RG1001   I bought a backpack 5 days ago and want to return it.
+ELIGIBLE INSIDE  •  The item qualifies for a return under the delivery window. Contact support to arrange it. No refund has been issued by this assistant.
+{'order_id': 'RG1001', 'item': 'backpack', 'category': 'standard', 'opened': 0, 'quantity': 1, 'delivered': '2026-03-26', 'payment': 'paid'}
+STD@2026-01-01 Standard goods, opened or sealed, qualify for return through day 30 inclusive after delivery. Later returns are ineligible.
+CLOCK@2026-01-01 Count calendar days since delivery with delivery as day zero. There is no grace period. Use the policy active on the assessment date.
+Qwen3 {'label': 'A', 'input_tokens': 59, 'output_tokens': 1, 'scores': {'A': 27.719, 'B': 25.751}} 
+MCP ['get_order', 'get_delivery', 'get_payment_status'] 6145.32 ms 8a41dbb1-3e6a-443e-bd2e-c0bdead8928c
+
+RG1002   I want to return my opened headphones.
+INELIGIBLE OPEN  •  Opened electronics do not qualify for a return. No refund has been issued by this assistant.
+{'order_id': 'RG1002', 'item': 'headphones', 'category': 'electronics', 'opened': 1, 'quantity': 1, 'delivered': '2026-03-27', 'payment': 'paid'}
+OPEN@2026-01-01 Opened electronics including headphones are ineligible for return, regardless of date.
+Qwen3 {'label': 'A', 'input_tokens': 53, 'output_tokens': 1, 'scores': {'A': 28.269, 'B': 26.626}} 
+MCP ['get_order', 'get_delivery', 'get_payment_status'] 543.31 ms 10d80ddc-83c3-47ef-8399-8975b1d9097e
+
+RG1003   Refund my order now.
+MANUAL_REVIEW PAYMENT  •  Payment is unconfirmed or already reversed. A specialist must check the transaction. No refund has been issued by this assistant.
+{'order_id': 'RG1003', 'item': 'boots', 'category': 'standard', 'opened': 0, 'quantity': 1, 'delivered': '2026-03-21', 'payment': 'refunded'}
+PAY@2026-01-01 Only paid orders qualify for a return assessment. Already refunded, pending, disputed or missing payment status requires human review.
+Qwen3 {'label': 'A', 'input_tokens': 51, 'output_tokens': 1, 'scores': {'A': 27.416, 'B': 27.169}} 
+MCP ['get_order', 'get_delivery', 'get_payment_status'] 549.83 ms b815133a-3cff-4bdf-8d63-73cbc7dda7ec

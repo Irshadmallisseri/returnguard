@@ -1,0 +1,21 @@
+order_id,item,category,opened,quantity,delivered,payment
+RG1001,backpack,standard,0,1,2026-03-26,paid
+RG1002,headphones,electronics,1,1,2026-03-27,paid
+RG1003,boots,standard,0,1,2026-03-21,refunded
+RG1004,bottle,standard,0,1,2026-03-01,paid
+RG1005,scarf,standard,0,1,2026-02-28,paid
+RG1006,earbuds,electronics,0,1,2026-03-17,paid
+RG1007,camera,electronics,0,1,2026-03-16,paid
+RG1008,clearance hat,final,0,1,2026-03-30,paid
+RG1009,journal,standard,0,1,,paid
+RG1010,desk lamp,standard,0,1,2026-03-21,pending
+RG1011,books,standard,0,2,2026-03-21,paid
+RG1012,cup,standard,1,1,2026-03-31,paid
+RG1013,record,collectible,0,1,2026-03-21,paid
+RG1014,tablet,electronics,,1,2026-03-20,paid
+RG1015,jacket,standard,0,1,2026-04-01,paid
+RG1016,keys,standard,0,1,2026-03-14,
+RG1017,console,electronics,0,1,2026-03-20,paid
+RG1018,gloves,standard,0,1,2026-03-25,disputed
+RG1019,chair,standard,0,1,2026-03-10,paid
+RG1020,monitor,electronics,1,1,2026-02-12,refunded

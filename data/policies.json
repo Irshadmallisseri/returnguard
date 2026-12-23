@@ -1,0 +1,11 @@
+[
+ ["CHECK", "2026-01-01", null, "Review missing or conflicting order, delivery, date, condition or policy evidence and customer disputes. Never assume eligibility."],
+ ["PAY", "2026-01-01", null, "Only paid orders qualify for a return assessment. Already refunded, pending, disputed or missing payment status requires human review."],
+ ["ITEMS", "2026-01-01", null, "Multiple items or units in one order require human review. Assess only one item at a time."],
+ ["FINAL", "2026-01-01", null, "Final sale and clearance items are ineligible for return even within the normal window."],
+ ["OPEN", "2026-01-01", null, "Opened electronics including headphones are ineligible for return, regardless of date."],
+ ["TECH", "2026-01-01", null, "Unopened electronics qualify for return through day 14 inclusive after delivery. Later returns are ineligible."],
+ ["STD", "2026-01-01", null, "Standard goods, opened or sealed, qualify for return through day 30 inclusive after delivery. Later returns are ineligible."],
+ ["CLOCK", "2026-01-01", null, "Count calendar days since delivery with delivery as day zero. There is no grace period. Use the policy active on the assessment date."],
+ ["STD", "2025-01-01", "2026-01-01", "Standard goods qualify for return through day 45 after delivery."]
+]
