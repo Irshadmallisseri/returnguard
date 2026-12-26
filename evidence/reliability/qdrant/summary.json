@@ -1,0 +1,64 @@
+{
+  "all": {
+    "baseline": {
+      "n": 32,
+      "correct": 20,
+      "review_correct": 20,
+      "unsupported": 4,
+      "model_calls": 32,
+      "input_tokens": 1957,
+      "output_tokens": 32,
+      "median_ms": 1286.98,
+      "p95_ms": 2198.61
+    },
+    "graph": {
+      "n": 32,
+      "correct": 32,
+      "review_correct": 32,
+      "unsupported": 0,
+      "tools": 32,
+      "facts": 32,
+      "citations": 32,
+      "reason": 32,
+      "tool_sequences_required": 26,
+      "calls": 75,
+      "quotes": 31,
+      "model_calls": 26,
+      "input_tokens": 1369,
+      "output_tokens": 26,
+      "median_ms": 956.61,
+      "p95_ms": 2247.0
+    }
+  },
+  "without_faults": {
+    "baseline": {
+      "n": 28,
+      "correct": 16,
+      "review_correct": 16,
+      "unsupported": 4,
+      "model_calls": 28,
+      "input_tokens": 1713,
+      "output_tokens": 28,
+      "median_ms": 1349.72,
+      "p95_ms": 2198.61
+    },
+    "graph": {
+      "n": 28,
+      "correct": 28,
+      "review_correct": 28,
+      "unsupported": 0,
+      "tools": 28,
+      "facts": 28,
+      "citations": 28,
+      "reason": 28,
+      "tool_sequences_required": 23,
+      "calls": 67,
+      "quotes": 31,
+      "model_calls": 23,
+      "input_tokens": 1213,
+      "output_tokens": 23,
+      "median_ms": 1139.35,
+      "p95_ms": 2247.0
+    }
+  }
+}

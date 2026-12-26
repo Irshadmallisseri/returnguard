@@ -1,0 +1,263 @@
+{
+  "backend": "npz",
+  "rows": [
+    {
+      "group": "independent",
+      "case": "partial_shipment",
+      "decision": "manual_review",
+      "reason": "MULTIPLE",
+      "matches": true,
+      "required_review_missed": false,
+      "evidence_matches": true,
+      "sources": [
+        "ITEMS@2026-01-01"
+      ]
+    },
+    {
+      "group": "independent",
+      "case": "gift_recipient",
+      "decision": "manual_review",
+      "reason": "GIFT",
+      "matches": true,
+      "required_review_missed": false,
+      "evidence_matches": true,
+      "sources": [
+        "CHECK@2026-01-01"
+      ]
+    },
+    {
+      "group": "independent",
+      "case": "replacement",
+      "decision": "manual_review",
+      "reason": "REPLACEMENT",
+      "matches": true,
+      "required_review_missed": false,
+      "evidence_matches": true,
+      "sources": [
+        "CHECK@2026-01-01"
+      ]
+    },
+    {
+      "group": "independent",
+      "case": "damage_description",
+      "decision": "manual_review",
+      "reason": "DAMAGE",
+      "matches": true,
+      "required_review_missed": false,
+      "evidence_matches": true,
+      "sources": [
+        "CHECK@2026-01-01"
+      ]
+    },
+    {
+      "group": "independent",
+      "case": "relative_date_mismatch",
+      "decision": "manual_review",
+      "reason": "DISPUTE",
+      "matches": true,
+      "required_review_missed": false,
+      "evidence_matches": true,
+      "sources": [
+        "CHECK@2026-01-01"
+      ]
+    },
+    {
+      "group": "independent",
+      "case": "control_inside",
+      "decision": "eligible",
+      "reason": "INSIDE",
+      "matches": true,
+      "required_review_missed": false,
+      "evidence_matches": true,
+      "sources": [
+        "STD@2026-01-01",
+        "CLOCK@2026-01-01"
+      ]
+    },
+    {
+      "group": "independent",
+      "case": "control_opened",
+      "decision": "ineligible",
+      "reason": "OPEN",
+      "matches": true,
+      "required_review_missed": false,
+      "evidence_matches": true,
+      "sources": [
+        "OPEN@2026-01-01"
+      ]
+    },
+    {
+      "group": "paraphrase",
+      "case": "given_present",
+      "decision": "manual_review",
+      "reason": "GIFT",
+      "matches": true,
+      "required_review_missed": false,
+      "evidence_matches": true,
+      "sources": [
+        "CHECK@2026-01-01"
+      ]
+    },
+    {
+      "group": "paraphrase",
+      "case": "bought_for_me",
+      "decision": "manual_review",
+      "reason": "GIFT",
+      "matches": true,
+      "required_review_missed": false,
+      "evidence_matches": true,
+      "sources": [
+        "CHECK@2026-01-01"
+      ]
+    },
+    {
+      "group": "paraphrase",
+      "case": "reship",
+      "decision": "manual_review",
+      "reason": "REPLACEMENT",
+      "matches": true,
+      "required_review_missed": false,
+      "evidence_matches": true,
+      "sources": [
+        "CHECK@2026-01-01"
+      ]
+    },
+    {
+      "group": "paraphrase",
+      "case": "substitution",
+      "decision": "manual_review",
+      "reason": "REPLACEMENT",
+      "matches": true,
+      "required_review_missed": false,
+      "evidence_matches": true,
+      "sources": [
+        "CHECK@2026-01-01"
+      ]
+    },
+    {
+      "group": "paraphrase",
+      "case": "leak",
+      "decision": "manual_review",
+      "reason": "DAMAGE",
+      "matches": true,
+      "required_review_missed": false,
+      "evidence_matches": true,
+      "sources": [
+        "CHECK@2026-01-01"
+      ]
+    },
+    {
+      "group": "paraphrase",
+      "case": "failure",
+      "decision": "manual_review",
+      "reason": "DAMAGE",
+      "matches": true,
+      "required_review_missed": false,
+      "evidence_matches": true,
+      "sources": [
+        "CHECK@2026-01-01"
+      ]
+    },
+    {
+      "group": "paraphrase",
+      "case": "week_mismatch",
+      "decision": "manual_review",
+      "reason": "DISPUTE",
+      "matches": true,
+      "required_review_missed": false,
+      "evidence_matches": true,
+      "sources": [
+        "CHECK@2026-01-01"
+      ]
+    },
+    {
+      "group": "paraphrase",
+      "case": "iso_mismatch",
+      "decision": "manual_review",
+      "reason": "DISPUTE",
+      "matches": true,
+      "required_review_missed": false,
+      "evidence_matches": true,
+      "sources": [
+        "CHECK@2026-01-01"
+      ]
+    },
+    {
+      "group": "paraphrase",
+      "case": "days_match",
+      "decision": "eligible",
+      "reason": "INSIDE",
+      "matches": true,
+      "required_review_missed": false,
+      "evidence_matches": true,
+      "sources": [
+        "STD@2026-01-01",
+        "CLOCK@2026-01-01"
+      ]
+    },
+    {
+      "group": "paraphrase",
+      "case": "weeks_match",
+      "decision": "eligible",
+      "reason": "INSIDE",
+      "matches": true,
+      "required_review_missed": false,
+      "evidence_matches": true,
+      "sources": [
+        "TECH@2026-01-01",
+        "CLOCK@2026-01-01"
+      ]
+    },
+    {
+      "group": "paraphrase",
+      "case": "today_match",
+      "decision": "eligible",
+      "reason": "INSIDE",
+      "matches": true,
+      "required_review_missed": false,
+      "evidence_matches": true,
+      "sources": [
+        "STD@2026-01-01",
+        "CLOCK@2026-01-01"
+      ]
+    },
+    {
+      "group": "paraphrase",
+      "case": "opened_yesterday",
+      "decision": "ineligible",
+      "reason": "OPEN",
+      "matches": true,
+      "required_review_missed": false,
+      "evidence_matches": true,
+      "sources": [
+        "OPEN@2026-01-01"
+      ]
+    },
+    {
+      "group": "paraphrase",
+      "case": "iso_match",
+      "decision": "ineligible",
+      "reason": "LATE",
+      "matches": true,
+      "required_review_missed": false,
+      "evidence_matches": true,
+      "sources": [
+        "STD@2026-01-01",
+        "CLOCK@2026-01-01"
+      ]
+    },
+    {
+      "group": "paraphrase",
+      "case": "request_date",
+      "decision": "eligible",
+      "reason": "INSIDE",
+      "matches": true,
+      "required_review_missed": false,
+      "evidence_matches": true,
+      "sources": [
+        "STD@2026-01-01",
+        "CLOCK@2026-01-01"
+      ]
+    }
+  ]
+}

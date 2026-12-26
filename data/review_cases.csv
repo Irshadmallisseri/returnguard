@@ -1,0 +1,22 @@
+group,case,key,message,decision,reason,cites
+independent,partial_shipment,RG1011,Only one book arrived from this order. I want to return that book.,manual_review,MULTIPLE,ITEMS
+independent,gift_recipient,RG1001,I received this backpack as a gift and want to return it.,manual_review,GIFT,CHECK
+independent,replacement,RG1019,I want to return the replacement chair I received yesterday.,manual_review,REPLACEMENT,CHECK
+independent,damage_description,RG1002,I want to return my headphones because the casing arrived cracked.,manual_review,DAMAGE,CHECK
+independent,relative_date_mismatch,RG1005,I want to return my scarf. It arrived yesterday.,manual_review,DISPUTE,CHECK
+independent,control_inside,RG1001,"Could I return my backpack, please?",eligible,INSIDE,STD CLOCK
+independent,control_opened,RG1002,I would like to return the headphones I opened.,ineligible,OPEN,OPEN
+paraphrase,given_present,RG1017,My aunt gave me this console for my birthday. Can I return it?,manual_review,GIFT,CHECK
+paraphrase,bought_for_me,RG1004,Someone bought this bottle for me. I would like a refund.,manual_review,GIFT,CHECK
+paraphrase,reship,RG1007,The store reshipped my camera. I want to return the new one.,manual_review,REPLACEMENT,CHECK
+paraphrase,substitution,RG1001,Can I return the backpack the shop sent in place of the first one?,manual_review,REPLACEMENT,CHECK
+paraphrase,leak,RG1004,The bottle leaks at the cap. May I return it?,manual_review,DAMAGE,CHECK
+paraphrase,failure,RG1002,My headphones stopped working. Please refund them.,manual_review,DAMAGE,CHECK
+paraphrase,week_mismatch,RG1019,My chair came a week ago. Can I return it?,manual_review,DISPUTE,CHECK
+paraphrase,iso_mismatch,RG1005,My scarf was delivered on 2026-03-30. Can I return it?,manual_review,DISPUTE,CHECK
+paraphrase,days_match,RG1001,My backpack arrived five days ago. I'd like to return it.,eligible,INSIDE,STD CLOCK
+paraphrase,weeks_match,RG1006,I got my sealed earbuds two weeks ago. Can I return them?,eligible,INSIDE,TECH CLOCK
+paraphrase,today_match,RG1012,I received this cup today. May I return it?,eligible,INSIDE,STD CLOCK
+paraphrase,opened_yesterday,RG1002,I opened the headphones yesterday and want to return them.,ineligible,OPEN,OPEN
+paraphrase,iso_match,RG1005,My scarf was delivered on 2026-02-28. Please return it.,ineligible,LATE,STD CLOCK
+paraphrase,request_date,RG1004,Can I return my bottle today?,eligible,INSIDE,STD CLOCK

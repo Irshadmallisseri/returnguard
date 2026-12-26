@@ -1,0 +1,128 @@
+{
+  "npz": {
+    "nonempty_rankings_matched": 24,
+    "all": {
+      "baseline": {
+        "n": 32,
+        "correct": 20,
+        "review_correct": 20,
+        "unsupported": 4,
+        "model_calls": 32,
+        "input_tokens": 1957,
+        "output_tokens": 32,
+        "median_ms": 863.58,
+        "p95_ms": 4105.04
+      },
+      "graph": {
+        "n": 32,
+        "correct": 32,
+        "review_correct": 32,
+        "unsupported": 0,
+        "tools": 32,
+        "facts": 32,
+        "citations": 32,
+        "reason": 32,
+        "tool_sequences_required": 26,
+        "calls": 75,
+        "quotes": 31,
+        "model_calls": 26,
+        "input_tokens": 1369,
+        "output_tokens": 26,
+        "median_ms": 627.44,
+        "p95_ms": 3116.76
+      }
+    },
+    "review_cases_verified": 21,
+    "profile": {
+      "backend": "npz",
+      "cases": [
+        "pack",
+        "opened",
+        "reversed",
+        "day30",
+        "day31",
+        "day14",
+        "day15",
+        "clearance"
+      ],
+      "assess_stage_total_ms": {
+        "predict": 19935.98,
+        "mcp": 537.03,
+        "retrieve": 398.22
+      },
+      "predict_replay": {
+        "calls": 8,
+        "total_ms": 9227.37,
+        "onnx_run_cumulative_ms": 9213.78
+      },
+      "search_replay": {
+        "calls": 8,
+        "total_ms": 101.81,
+        "onnx_run_cumulative_ms": 84.45
+      }
+    }
+  },
+  "qdrant": {
+    "nonempty_rankings_matched": 24,
+    "all": {
+      "baseline": {
+        "n": 32,
+        "correct": 20,
+        "review_correct": 20,
+        "unsupported": 4,
+        "model_calls": 32,
+        "input_tokens": 1957,
+        "output_tokens": 32,
+        "median_ms": 1286.98,
+        "p95_ms": 2198.61
+      },
+      "graph": {
+        "n": 32,
+        "correct": 32,
+        "review_correct": 32,
+        "unsupported": 0,
+        "tools": 32,
+        "facts": 32,
+        "citations": 32,
+        "reason": 32,
+        "tool_sequences_required": 26,
+        "calls": 75,
+        "quotes": 31,
+        "model_calls": 26,
+        "input_tokens": 1369,
+        "output_tokens": 26,
+        "median_ms": 956.61,
+        "p95_ms": 2247.0
+      }
+    },
+    "review_cases_verified": 21,
+    "profile": {
+      "backend": "qdrant",
+      "cases": [
+        "pack",
+        "opened",
+        "reversed",
+        "day30",
+        "day31",
+        "day14",
+        "day15",
+        "clearance"
+      ],
+      "assess_stage_total_ms": {
+        "predict": 12999.99,
+        "mcp": 320.33,
+        "retrieve": 783.93
+      },
+      "predict_replay": {
+        "calls": 8,
+        "total_ms": 11215.56,
+        "onnx_run_cumulative_ms": 11201.4
+      },
+      "search_replay": {
+        "calls": 8,
+        "total_ms": 254.54,
+        "onnx_run_cumulative_ms": 135.14
+      }
+    }
+  }
+}

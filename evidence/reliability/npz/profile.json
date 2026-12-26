@@ -1,0 +1,28 @@
+{
+  "backend": "npz",
+  "cases": [
+    "pack",
+    "opened",
+    "reversed",
+    "day30",
+    "day31",
+    "day14",
+    "day15",
+    "clearance"
+  ],
+  "assess_stage_total_ms": {
+    "predict": 19935.98,
+    "mcp": 537.03,
+    "retrieve": 398.22
+  },
+  "predict_replay": {
+    "calls": 8,
+    "total_ms": 9227.37,
+    "onnx_run_cumulative_ms": 9213.78
+  },
+  "search_replay": {
+    "calls": 8,
+    "total_ms": 101.81,
+    "onnx_run_cumulative_ms": 84.45
+  }
+}
