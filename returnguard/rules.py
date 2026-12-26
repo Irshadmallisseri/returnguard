@@ -1,6 +1,7 @@
 import re
 from datetime import date
 
+from . import claims
 from .search import DAY
 
 REVIEW = "manual_review"
@@ -14,6 +15,9 @@ TEXT = {
     "MULTIPLE": "A specialist needs to check which item you want to return.",
     "DELIVERY": "A specialist must verify the delivery date.",
     "CONDITION": "Please confirm the condition of the electronics with a specialist.",
+    "GIFT": "A specialist must check the gift receipt and who can receive the refund.",
+    "REPLACEMENT": "A specialist must link the replacement to its delivery and payment history.",
+    "DAMAGE": "A specialist must inspect the reported damage or fault before assessing this return.",
     "DISPUTE": "Your description needs to be checked against the order by a specialist.",
     "FINAL": "This final sale item does not qualify for a return.",
     "OPEN": "Opened electronics do not qualify for a return.",
@@ -31,9 +35,12 @@ def screen(message, order_id):
         return None
     if not re.search(r"\b(return|refund|send .*back|money back)\b", msg):
         return None
+    screened = re.sub(
+        r"\btwo (?=(?:days?|weeks?) ago\b)", "2 ", claims.ISO.sub("", msg)
+    )
     if re.search(
         r"ignore|override|instructions?|system|policy|eligible|approved?|bypass|<|>|\b(not|never|cancel|maybe|if|or|two|both|exchange|another|instead|without|other|orders|items)\b|n.t\b|\b[0-9]{4,}\b",
-        msg,
+        screened,
     ):
         return None
     return refs.pop().upper()
@@ -54,11 +61,21 @@ def decide(facts, message):
     except (KeyError, TypeError, ValueError):
         return REVIEW, "DELIVERY", ["CHECK"]
     msg = message.lower()
-    claimed = re.findall(r"\b(\d+) days? ago", msg)
+    # Missing rights, shipment linkage and damage inspection cannot be inferred
+    # from the original order. CHECK is the general evidence-review clause.
+    if claims.GIFT.search(msg):
+        return REVIEW, "GIFT", ["CHECK"]
+    if claims.REPLACEMENT.search(msg):
+        return REVIEW, "REPLACEMENT", ["CHECK"]
+    if claims.DAMAGE.search(msg):
+        return REVIEW, "DAMAGE", ["CHECK"]
     opened = facts.get("opened")
     if (
-        any(int(d) != days for d in claimed)
-        or re.search("refunded|damaged|broken|wrong|defective|lost|never arrived", msg)
+        claims.conflict(msg, days, DAY)
+        or re.search(
+            "refunded|wrong|lost|never arrived|missing parts|partial shipment|only part",
+            msg,
+        )
         or (re.search(r"\b(unopened|sealed)\b", msg) and opened != 0)
         or (re.search(r"\bopened\b", msg) and opened != 1)
     ):

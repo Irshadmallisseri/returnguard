@@ -1,20 +1,25 @@
 import asyncio
+import logging
 import sys
 from contextlib import asynccontextmanager
 from time import perf_counter
 from typing import Literal, TypedDict
 from uuid import uuid4
 
-from fastapi import FastAPI
+import httpx
+from fastapi import FastAPI, Response
 from langgraph.graph import END, START, StateGraph
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
+from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
 from pydantic import BaseModel, ConfigDict, Field
 
-from . import ROOT
+from . import ROOT, metrics
 from .model import predict
 from .rules import REVIEW, TEXT, decide, screen
-from .search import DAY, corpus, search
+from .search import DAY, backend, corpus, search
+
+logger = logging.getLogger(__name__)
 
 TOOLS = ["get_order", "get_delivery", "get_payment_status"]
 
@@ -61,7 +66,8 @@ def classify(s):
     if not key:
         return {"error": "REQUEST"}
     try:
-        result = predict(req.message)
+        with metrics.stage.labels("predict").time():
+            result = predict(req.message)
         if result["label"] not in ("A", "B"):
             raise ValueError
         return {
@@ -101,7 +107,8 @@ async def fetch(s):
         call = dict(name=name, arguments=args)
         calls.append(call)
         try:
-            data = await lookup(app.state.session, name, args)
+            with metrics.stage.labels("mcp").time():
+                data = await lookup(app.state.session, name, args)
             if data and set(data) != allowed:
                 raise ValueError
             facts.update(data)
@@ -131,8 +138,16 @@ def retrieve(s):
         terms.append("missing or conflicting delivery date evidence")
     terms.append("return after delivery")
     try:
-        return {"hits": search(" ".join(terms))}
-    except Exception:
+        with metrics.stage.labels("retrieve").time():
+            return {"hits": search(" ".join(terms), app.state.index)}
+    except Exception as exc:
+        kind = (
+            "unavailable" if isinstance(exc, (httpx.HTTPError, OSError)) else "invalid"
+        )
+        metrics.failures.labels(app.state.backend, kind).inc()
+        logger.warning(
+            "Policy search failed backend=%s kind=%s", app.state.backend, kind
+        )
         return {"error": "POLICY"}
 
 
@@ -189,17 +204,41 @@ async def lifespan(app):
     async with stdio_client(params) as streams, ClientSession(*streams) as session:
         await session.initialize()
         app.state.session = session
-        yield
+        with backend() as index:
+            app.state.index = index
+            app.state.backend = "npz" if index is None else "qdrant"
+            yield
 
 
 app = FastAPI(title="ReturnGuard • Northwind Trail", version="1.0", lifespan=lifespan)
+
+
+@app.get("/metrics", include_in_schema=False)
+def scrape():
+    return Response(
+        generate_latest(metrics.registry), headers={"Content-Type": CONTENT_TYPE_LATEST}
+    )
+
+
+@app.middleware("http")
+async def measure_request(request, call_next):
+    if request.method != "POST" or request.url.path != "/assess":
+        return await call_next(request)
+    start = perf_counter()
+    status = 500
+    try:
+        response = await call_next(request)
+        status = response.status_code
+        return response
+    finally:
+        metrics.requests.labels(str(status)).observe(perf_counter() - start)
 
 
 @app.post("/assess", response_model=Answer)
 async def assess(req: Request):
     start = perf_counter()
     s = await graph.ainvoke({"req": req})
-    return Answer(
+    answer = Answer(
         decision=s["decision"],
         reason_codes=[s["code"]],
         needs_human_review=s["decision"] == REVIEW,
@@ -210,6 +249,7 @@ async def assess(req: Request):
         trace_id=str(uuid4()),
         trace=dict(
             as_of=DAY,
+            backend=app.state.backend,
             model=s.get("model"),
             tools=s.get("calls", []),
             retrieval=s.get("hits", {}),
@@ -218,3 +258,5 @@ async def assess(req: Request):
             error=s.get("error") or None,
         ),
     )
+    metrics.decisions.labels(app.state.backend, s["decision"], s["code"]).inc()
+    return answer

@@ -1,0 +1,28 @@
+{
+  "backend": "qdrant",
+  "cases": [
+    "pack",
+    "opened",
+    "reversed",
+    "day30",
+    "day31",
+    "day14",
+    "day15",
+    "clearance"
+  ],
+  "assess_stage_total_ms": {
+    "predict": 12999.99,
+    "mcp": 320.33,
+    "retrieve": 783.93
+  },
+  "predict_replay": {
+    "calls": 8,
+    "total_ms": 11215.56,
+    "onnx_run_cumulative_ms": 11201.4
+  },
+  "search_replay": {
+    "calls": 8,
+    "total_ms": 254.54,
+    "onnx_run_cumulative_ms": 135.14
+  }
+}

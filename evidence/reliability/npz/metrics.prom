@@ -1,0 +1,92 @@
+# HELP returnguard_assess_seconds Time to build a POST /assess response, including validation.
+# TYPE returnguard_assess_seconds histogram
+returnguard_assess_seconds_bucket{le="0.001",status="200"} 0.0
+returnguard_assess_seconds_bucket{le="0.005",status="200"} 0.0
+returnguard_assess_seconds_bucket{le="0.01",status="200"} 0.0
+returnguard_assess_seconds_bucket{le="0.025",status="200"} 0.0
+returnguard_assess_seconds_bucket{le="0.05",status="200"} 0.0
+returnguard_assess_seconds_bucket{le="0.1",status="200"} 0.0
+returnguard_assess_seconds_bucket{le="0.25",status="200"} 0.0
+returnguard_assess_seconds_bucket{le="0.5",status="200"} 0.0
+returnguard_assess_seconds_bucket{le="1.0",status="200"} 0.0
+returnguard_assess_seconds_bucket{le="2.0",status="200"} 3.0
+returnguard_assess_seconds_bucket{le="5.0",status="200"} 7.0
+returnguard_assess_seconds_bucket{le="10.0",status="200"} 8.0
+returnguard_assess_seconds_bucket{le="30.0",status="200"} 9.0
+returnguard_assess_seconds_bucket{le="+Inf",status="200"} 9.0
+returnguard_assess_seconds_count{status="200"} 9.0
+returnguard_assess_seconds_sum{status="200"} 45.79374776399936
+# HELP returnguard_assess_seconds_created Time to build a POST /assess response, including validation.
+# TYPE returnguard_assess_seconds_created gauge
+returnguard_assess_seconds_created{status="200"} 1.7983001361929162e+09
+# HELP returnguard_stage_seconds Time per attempted prediction, MCP call or policy search.
+# TYPE returnguard_stage_seconds histogram
+returnguard_stage_seconds_bucket{le="0.001",stage="predict"} 0.0
+returnguard_stage_seconds_bucket{le="0.005",stage="predict"} 0.0
+returnguard_stage_seconds_bucket{le="0.01",stage="predict"} 0.0
+returnguard_stage_seconds_bucket{le="0.025",stage="predict"} 0.0
+returnguard_stage_seconds_bucket{le="0.05",stage="predict"} 0.0
+returnguard_stage_seconds_bucket{le="0.1",stage="predict"} 0.0
+returnguard_stage_seconds_bucket{le="0.25",stage="predict"} 0.0
+returnguard_stage_seconds_bucket{le="0.5",stage="predict"} 0.0
+returnguard_stage_seconds_bucket{le="1.0",stage="predict"} 0.0
+returnguard_stage_seconds_bucket{le="2.0",stage="predict"} 3.0
+returnguard_stage_seconds_bucket{le="5.0",stage="predict"} 8.0
+returnguard_stage_seconds_bucket{le="10.0",stage="predict"} 8.0
+returnguard_stage_seconds_bucket{le="30.0",stage="predict"} 9.0
+returnguard_stage_seconds_bucket{le="+Inf",stage="predict"} 9.0
+returnguard_stage_seconds_count{stage="predict"} 9.0
+returnguard_stage_seconds_sum{stage="predict"} 44.13241718600011
+returnguard_stage_seconds_bucket{le="0.001",stage="mcp"} 0.0
+returnguard_stage_seconds_bucket{le="0.005",stage="mcp"} 0.0
+returnguard_stage_seconds_bucket{le="0.01",stage="mcp"} 3.0
+returnguard_stage_seconds_bucket{le="0.025",stage="mcp"} 17.0
+returnguard_stage_seconds_bucket{le="0.05",stage="mcp"} 27.0
+returnguard_stage_seconds_bucket{le="0.1",stage="mcp"} 27.0
+returnguard_stage_seconds_bucket{le="0.25",stage="mcp"} 27.0
+returnguard_stage_seconds_bucket{le="0.5",stage="mcp"} 27.0
+returnguard_stage_seconds_bucket{le="1.0",stage="mcp"} 27.0
+returnguard_stage_seconds_bucket{le="2.0",stage="mcp"} 27.0
+returnguard_stage_seconds_bucket{le="5.0",stage="mcp"} 27.0
+returnguard_stage_seconds_bucket{le="10.0",stage="mcp"} 27.0
+returnguard_stage_seconds_bucket{le="30.0",stage="mcp"} 27.0
+returnguard_stage_seconds_bucket{le="+Inf",stage="mcp"} 27.0
+returnguard_stage_seconds_count{stage="mcp"} 27.0
+returnguard_stage_seconds_sum{stage="mcp"} 0.5863914509995993
+returnguard_stage_seconds_bucket{le="0.001",stage="retrieve"} 0.0
+returnguard_stage_seconds_bucket{le="0.005",stage="retrieve"} 0.0
+returnguard_stage_seconds_bucket{le="0.01",stage="retrieve"} 0.0
+returnguard_stage_seconds_bucket{le="0.025",stage="retrieve"} 2.0
+returnguard_stage_seconds_bucket{le="0.05",stage="retrieve"} 5.0
+returnguard_stage_seconds_bucket{le="0.1",stage="retrieve"} 7.0
+returnguard_stage_seconds_bucket{le="0.25",stage="retrieve"} 9.0
+returnguard_stage_seconds_bucket{le="0.5",stage="retrieve"} 9.0
+returnguard_stage_seconds_bucket{le="1.0",stage="retrieve"} 9.0
+returnguard_stage_seconds_bucket{le="2.0",stage="retrieve"} 9.0
+returnguard_stage_seconds_bucket{le="5.0",stage="retrieve"} 9.0
+returnguard_stage_seconds_bucket{le="10.0",stage="retrieve"} 9.0
+returnguard_stage_seconds_bucket{le="30.0",stage="retrieve"} 9.0
+returnguard_stage_seconds_bucket{le="+Inf",stage="retrieve"} 9.0
+returnguard_stage_seconds_count{stage="retrieve"} 9.0
+returnguard_stage_seconds_sum{stage="retrieve"} 0.6370122559997071
+# HELP returnguard_stage_seconds_created Time per attempted prediction, MCP call or policy search.
+# TYPE returnguard_stage_seconds_created gauge
+returnguard_stage_seconds_created{stage="predict"} 1.7983001116964793e+09
+returnguard_stage_seconds_created{stage="mcp"} 1.798300135895669e+09
+returnguard_stage_seconds_created{stage="retrieve"} 1.7983001359476042e+09
+# HELP returnguard_decisions_total Completed assessments by policy backend, outcome and rule.
+# TYPE returnguard_decisions_total counter
+returnguard_decisions_total{backend="npz",decision="eligible",reason="INSIDE"} 4.0
+returnguard_decisions_total{backend="npz",decision="ineligible",reason="OPEN"} 1.0
+returnguard_decisions_total{backend="npz",decision="manual_review",reason="PAYMENT"} 1.0
+returnguard_decisions_total{backend="npz",decision="ineligible",reason="LATE"} 2.0
+returnguard_decisions_total{backend="npz",decision="ineligible",reason="FINAL"} 1.0
+# HELP returnguard_decisions_created Completed assessments by policy backend, outcome and rule.
+# TYPE returnguard_decisions_created gauge
+returnguard_decisions_created{backend="npz",decision="eligible",reason="INSIDE"} 1.7983001361926568e+09
+returnguard_decisions_created{backend="npz",decision="ineligible",reason="OPEN"} 1.7983001401511657e+09
+returnguard_decisions_created{backend="npz",decision="manual_review",reason="PAYMENT"} 1.798300143023732e+09
+returnguard_decisions_created{backend="npz",decision="ineligible",reason="LATE"} 1.7983001498197823e+09
+returnguard_decisions_created{backend="npz",decision="ineligible",reason="FINAL"} 1.798300157637018e+09
+# HELP returnguard_retrieval_failures_total Policy searches sent to review after connection or evidence failure.
+# TYPE returnguard_retrieval_failures_total counter

@@ -1,0 +1,23 @@
+Unchanged release 9ef2105108fcda766bb6c4f8ec75f3ff40e16750
+python -m pytest -q
+.................................                                        [100%]
+33 passed in 13.80s
+
+Updated project, Python 3.12.16, clean pip installation, local Linux x86-64 CPU
+
+python -m ops.check (excerpt)
+Running -m ruff check .
+All checks passed!
+Running -m ruff format --check .
+28 files already formatted
+Running fetch.py
+Verified models/mini-model_quantized.onnx
+Verified models/mini-tokenizer.json
+Verified models/qwen-model_q4.onnx
+Verified models/qwen-tokenizer.json
+Running -m returnguard.seed
+Seeded shop and policy index.
+Running -m pytest -q
+........................................................................ [ 81%]
+................                                                         [100%]
+88 passed in 224.41s (0:03:44)

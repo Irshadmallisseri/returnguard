@@ -1,10 +1,12 @@
 """Run both paths on the same labeled requests. No expected labels enter either prompt."""
 
+import argparse
 import csv
 import json
 import math
 import statistics
 from contextlib import nullcontext
+from pathlib import Path
 from time import perf_counter
 from unittest.mock import patch
 
@@ -154,7 +156,10 @@ def summarize(rows, arm):
 
 
 if __name__ == "__main__":
-    OUT.mkdir(exist_ok=True)
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--out", type=Path, default=OUT)
+    OUT = parser.parse_args().out
+    OUT.mkdir(parents=True, exist_ok=True)
     with TestClient(api.app) as client:
         predict("Warm up model")
         client.post(
